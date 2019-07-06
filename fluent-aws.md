@@ -1,2 +1,2 @@
-[[Documentation]]
-[[Relase notes]]
+* [[Documentation]]
+* [[Relase notes]]

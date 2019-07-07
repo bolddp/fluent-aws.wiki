@@ -1,2 +1,0 @@
-* [[Documentation]]
-* [[Relase notes]]

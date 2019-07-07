@@ -1,1 +1,2 @@
-Welcome to the fluent-aws wiki!
+* [[Documentation]]
+* [[Relase notes]]

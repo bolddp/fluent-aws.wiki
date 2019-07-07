@@ -82,7 +82,7 @@ Get info about a task in a cluster
 const task: AWS.ECS.Task = await aws().ecs()
   .cluster('clusterIdOrArn').task('taskArnOrId').awsData();
 ```
-Get info the EC2 instance that a task is running on
+Get info about the EC2 instance that a task is running on
 ```ts
 const ec2Instance: AWS.EC2.Instance = await aws().ecs()
   .cluster('clusterIdOrArn').task('taskArnOrId').ec2Instance().awsData();
@@ -97,9 +97,58 @@ Get info about a specific service in a cluster
 const service: AWS.ECS.Service = await aws().ecs()
   .cluster('clusterIdOrArn').service('serviceName').awsData();
 ```
-## IAM
-TODO
 ## Route 53
-TODO
+Get info about all health checks in your AWS account
+```ts
+const healthchecks: AWS.Route53.HealthCheck[] = await aws().route53().healthChecks().awsData();
+```
+Get info about a health check
+```ts
+const healthcheck: AWS.Route53.HealthCheck = await aws().route53()
+  .healthCheck('healthCheckId').awsData();
+```
 ## S3
-TODO
+Get info about all buckets in your AWS account
+```ts
+const buckets: AWS.S3.Bucket[] = await aws().s3().buckets().awsData();
+```
+Check if a bucket exists
+```ts
+const exists: boolean = await aws().s3().bucket('bucketName').exists();
+```
+Get a bucket by its name, creating it if it doesn't yet exist
+```ts
+const bucket: S3Bucket = await aws().s3()
+  .bucket('bucketName').createIfNotExists().resolve();
+```
+Write a string to an S3 object
+```ts
+await aws().s3().bucket('bucketName').object('objectKey').writeString('File contents');
+```
+Read an S3 object as a string
+```ts
+const stringContents = await aws().s3()
+  .bucket('bucketName').object('objectKey').readString();
+```
+Delete an S3 object from a bucket
+```ts
+await aws().s3().bucket('bucketName').object('objectKey').delete();
+```
+Get an S3 object as a readable stream
+```ts
+const stream: Readable = await aws().s3()
+  .bucket('bucketName').object('objectKey').readStream();
+```
+Copy an S3 object in bucket or between buckets
+```ts
+const sourceObject = await aws().s3()
+  .bucket('sourceBucket')
+  .object('sourceObjectKey')
+  .resolve();
+
+await aws().s3()
+  .bucket('targetBucket')
+  .createIfNotExists()
+  .object('targetObjectKey')
+  .writeS3Object(sourceObject);
+```

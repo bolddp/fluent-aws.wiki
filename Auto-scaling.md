@@ -6,7 +6,7 @@ const asgs: AWS.AutoScaling.AutoScalingGroup[] = await aws().autoScaling()
 Get all EC2 instances in an auto scaling group
 ```ts
 const instances: AWS.EC2.Instance[] = await aws().autoScaling()
-  .group(testParams.autoScalingGroupName)
+  .group('autoScalingGroupName')
   .ec2Instances()
   .awsData();
 ```

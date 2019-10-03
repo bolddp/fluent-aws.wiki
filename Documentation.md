@@ -25,9 +25,3 @@ When you want to end the fluent API call and retrieve the AWS SDK data, you suff
 const tasks: AWS.ECS.Task[] = await aws().ecs()
   .cluster('clusterIdOrArn').tasks().awsData();
 ```
-To obtain an object in the fluent API hiearchy, you end the call with **.resolve()**. You can then perform additional operations on this object, using the same fluent API.
-```ts
-const cluster: EcsCluster = await aws().ecs().cluster('clusterArn').resolve();
-const tasks: AWS.ECS.Task[] = await cluster.tasks().awsData();
-const service: AWS.ECS.Service = await cluster.service('serviceName').awsData();
-```

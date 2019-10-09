@@ -48,6 +48,6 @@ await aws().route53()
 ```ts
 const recordSet: Route53.ResourceRecordSet = ...
 await aws().route53()
-  .hostedZone(testParams.hostedZoneId).recordSets()
+  .hostedZone('hostedZoneId').recordSets()
   .delete(recordSet);
 ```

@@ -1,6 +1,6 @@
 This is the official documentation for the **fluent-aws** API. Examples are brief but hopefully mostly self-explanatory.
 
-The API's of the different services are available here: [[Auto scaling]] | [[EC2]] | [[ECS]] | [[Route 53]] | [[S3]]
+The API's of the different services are available here: [[Auto scaling]] | [[DynamoDb]] | [[EC2]] | [[ECS]] | [[Route 53]] | [[S3]]
 
 ## Initialization and configuration
 Configure the API, assume a role (usually for dev) and select a profile from the .aws credentials file. Usually only one or two of these steps are necessary in a specific environment, like a Lambda or running on your dev computer

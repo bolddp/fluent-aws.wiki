@@ -4,11 +4,12 @@ const tableNames: string[] = await aws().dynamoDb().tables().awsData();
 ```
 #### Describe a table
 ```ts
-const table: DynamoDB.TableDescription = await aws().dynamoDb().table('tableName').awsData();
+const table: DynamoDB.TableDescription = await aws().dynamoDb()
+  .table('tableName').awsData();
 ```
 #### Put, get and delete item in a table
 ```ts
-// Create a reference to the table that can be used for several operations
+// Create a ref to the table that can be used for several operations
 const table: DynamoDbTable = aws().dynamoDb().table('tableName');
 
 // Put

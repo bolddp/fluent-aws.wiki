@@ -21,7 +21,8 @@ await table.put({
 });
 
 // Get
-const item: { [key: string]: any } = await table.get({ hashKey: 'hashKey', sortKey: 'sortKey' });
+const item: { [key: string]: any } = await table
+  .get({ hashKey: 'hashKey', sortKey: 'sortKey' });
 
 // Delete
 await table.delete({ hashKey: 'hashKey', sortKey: 'sortKey' });

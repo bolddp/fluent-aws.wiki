@@ -9,7 +9,7 @@ await aws().configure({
   region: 'eu-west-1'
 })
 .profile('my-app')
-.assumeRole('roleArn');
+.assumeRole('roleArn', 'sessionName');
 ```
 
 You can also have named instances with separate configurations, for instance if you want to operate on multiple regions simultaneously. NOTE! This only applies to the configuration. Set profiles and assigned roles are shared among the instances.

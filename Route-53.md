@@ -22,11 +22,11 @@ await aws().route53().healthCheck('healthCheckId').delete();
 ## Hosted zones
 #### Get all hosted zones in the account
 ```ts
-const hostedZones: Route53.HostedZone[] = await aws().route53().hostedZones().awsData();
+const hostedZones: AWS.Route53.HostedZone[] = await aws().route53().hostedZones().awsData();
 ```
 #### Get all record sets in a hosted zone
 ```ts
-const recordSets = await this.aws.route53()
+const recordSets: AWS.Route53.ResourceRecordSet[] = await this.aws.route53()
   .hostedZone('hostedZoneId').recordSets().awsData();
 ```
 #### Create a record set in a hosted zone
@@ -44,9 +44,9 @@ await aws().route53()
     ]
   });
 ```
-#### Delete a record set in i hosted zone
+#### Delete a record set in a hosted zone
 ```ts
-const recordSet: Route53.ResourceRecordSet = ...
+const recordSet: AWS.Route53.ResourceRecordSet = ...
 await aws().route53()
   .hostedZone('hostedZoneId').recordSets()
   .delete(recordSet);

@@ -4,7 +4,7 @@ const tableNames: string[] = await aws().dynamoDb().tables().awsData();
 ```
 #### Describe a table
 ```ts
-const table: DynamoDB.TableDescription = await aws().dynamoDb()
+const table: AWS.DynamoDB.TableDescription = await aws().dynamoDb()
   .table('tableName').awsData();
 ```
 #### Put, get and delete item in a table

@@ -13,7 +13,7 @@ const stack: AWS.CloudFormation.Stack = await aws().cloudFormation()
 #### Detect drift on a stack
 **NOTE!** This operation may take several minutes to complete!
 ```ts
-const driftInfo: CloudFormation.StackResourceDrift[] = await aws().cloudFormation()
+const driftInfo: AWS.CloudFormation.StackResourceDrift[] = await aws().cloudFormation()
   .stack('stackName').checkDrift();
 ```
 #### List resources of a stack

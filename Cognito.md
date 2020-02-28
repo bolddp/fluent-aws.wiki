@@ -65,3 +65,30 @@ await aws().cognito().userPool({
   .user('test@example.com')
   .addToGroup('groupName');
 ```
+#### Remove a Cognito user from a user group
+```ts
+await aws().cognito().userPool({
+  poolId: 'poolId',
+  clientId: 'clientId'
+})
+  .user('test@example.com')
+  .removeFromGroup('groupName');
+```
+#### Global signout of a user
+```ts
+await aws().cognito().userPool({
+  poolId: 'poolId',
+  clientId: 'clientId'
+})
+  .user('test@example.com')
+  .globalSignOut();
+```
+#### Delete a user from Cognito
+```ts
+await aws().cognito().userPool({
+  poolId: 'poolId',
+  clientId: 'clientId'
+})
+  .user('test@example.com')
+  .delete();
+```

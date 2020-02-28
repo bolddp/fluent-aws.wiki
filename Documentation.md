@@ -1,6 +1,6 @@
 This is the official documentation for the **fluent-aws** API. Examples are brief but hopefully mostly self-explanatory.
 
-The API's of the different services are available here: [[Auto scaling]] | [[CloudFormation]] | [[DynamoDb]] | [[EC2]] | [[ECS]] | [[KMS]] | [[Route 53]] | [[S3]] | [[SystemsManager]]
+The API's of the different services are available here: [[Auto scaling]] | [[CloudFormation]] | [[Cognito]] | [[DynamoDb]] | [[EC2]] | [[ECS]] | [[KMS]] | [[Route 53]] | [[S3]] | [[SystemsManager]]
 
 ## Initialization and configuration
 Configure the API, assume a role (usually for dev) and select a profile from the .aws credentials file. Usually only one or two of these steps are necessary in a specific environment, like a Lambda or running on your dev computer
@@ -24,4 +24,11 @@ When you want to end the fluent API call and retrieve the AWS SDK data, you suff
 ```ts
 const tasks: AWS.ECS.Task[] = await aws().ecs()
   .cluster('clusterIdOrArn').tasks().awsData();
+```
+
+### Access to full AWS SDK
+If there is some part of the extensive AWS SDK that you need to use, that is not yet implemented in fluent-aws, you can get a instance of the SDK and use it in the following way. The instance you get back will be run in the same region and with the same credentials as the fluent-aws API.
+```ts
+const sdk = await aws().sdk();
+const dynDB = new sdk.DynamoDB.DocumentClient();
 ```

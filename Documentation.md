@@ -5,14 +5,12 @@ The API's of the different services are available here: [[Auto scaling]] | [[Clo
 ## Initialization and configuration
 Configure the API, assume a role (usually for dev) and select a profile from the .aws credentials file. Usually only one or two of these steps are necessary in a specific environment, like a Lambda or running on your dev computer
 ```ts
-await aws().configure({
-  region: 'eu-west-1'
-})
-.profile('my-app')
-.assumeRole('roleArn', 'sessionName');
+await aws().region('eu-west-1')
+  .profile('my-app')
+  .assumeRole('roleArn', 'sessionName');
 ```
 
-You can also have named instances with separate configurations, for instance if you want to operate on multiple regions simultaneously. NOTE! This only applies to the configuration. Set profiles and assigned roles are shared among the instances.
+You can also have named instances with separate configurations, for instance if you want to operate on multiple regions simultaneously.
 ```ts
 const irelandInstances = await aws('ireland').configure({ region: 'eu-west-1' })
   .ec2().instances().awsData();
@@ -27,8 +25,8 @@ const tasks: AWS.ECS.Task[] = await aws().ecs()
 ```
 
 ### Access to full AWS SDK
-If there is some part of the extensive AWS SDK that you need to use, that is not yet implemented in fluent-aws, you can get a instance of the SDK and use it in the following way. The instance you get back will be run in the same region and with the same credentials as the fluent-aws API.
+If there is some part of the extensive AWS SDK that you need to use, that is not yet implemented in fluent-aws, you can get a handle to the AWS namespace and contruct your own service instances with the provided configuration.
 ```ts
-const sdk = await aws().sdk();
-const dynDB = new sdk.DynamoDB.DocumentClient();
+const dynDb = await aws().region('eu-west-1).sdk((aws, cfg) => new aws.DynamoDB.DocumentClient(cfg));
+// dynDb now operating in eu-west-1 (Ireland)
 ```

@@ -1,3 +1,21 @@
+# Version 0.14.0
+* BREAKING CHANGE: aws().configure({ region: 'us-east-1' }) replaced by aws().region('us-east-1')
+* fixes to handling of multiple simultaneous named aws() instances
+
+# Verson 0.13.0
+* removed node dependency
+
+# Version 0.12.0
+* aws().assumeRoles() - assume multiple roles in succession
+
+# Version 0.11.0
+* cognito().userPool().user().listGroups()
+* fixed bug regarding paged DynamoDb queries
+* set ACL for S3Object.writeObject()
+
+# Version 0.9.0
+* cognito().user().awsData()
+
 # Version 0.8.0
 * cognito().userPool().user().addToGroup()
 * cognito().userPool().user().removeFromGroup()
